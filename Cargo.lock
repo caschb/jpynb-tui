@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "jpynb-cli"
+name = "jpynb-tui"
 version = "0.1.0"

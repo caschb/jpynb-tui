@@ -1,4 +1,4 @@
-# jpynb-cli
+# jpynb-tui
 
 A simple Jupyter notebook (`.ipynb`) viewer and editor for the terminal.
 Simply connect to a local server and start working. Ideal for working with
@@ -43,7 +43,7 @@ newer).
 cargo build --release
 ```
 
-The binary is written to `target/release/jpynb-cli`.
+The binary is written to `target/release/jpynb-tui`.
 
 ## Development
 
