@@ -52,6 +52,7 @@ This repository is developed with `git worktree`. The checkouts are siblings ins
 jpynb-tui-repo/
   main/            # primary checkout, always on the main branch
   <branch-name>/   # one worktree per branch, slashes replaced by dashes
+  notes/           # private planning notes: separate git repo and Obsidian vault
 ```
 
 - Work only inside the worktree you were started in. Do not read from, edit, or run commands in `main/` or any sibling worktree unless the task explicitly spans them.
@@ -59,3 +60,14 @@ jpynb-tui-repo/
 - Do not create or remove worktrees unless asked. When asked, create them as siblings of `main/` (`git worktree add ../<branch-name> -b <branch-name>`), not inside the repository.
 - Do not put instruction files in the parent directory. It is not versioned; this file is the single source of truth and is present in every worktree.
 - Each worktree has its own `target/`, so the first build in a new worktree is a full rebuild.
+
+---
+
+## Planning Notes
+Roadmap and decision records live in `../notes/`, a private git repository and Obsidian vault that is not part of this repository. It may be absent in a fresh clone; if so, proceed without it.
+
+- Reading and editing `../notes/` is allowed from any worktree; it is the one exception to the worktree boundary above.
+- Never copy its contents into this repository (code, comments, commit messages, or PR descriptions), and never add it as a submodule or remote here.
+- `roadmap.md` holds only future milestones. When a milestone ships, delete its section; git history and the code are the record of what was done.
+- `decisions/` is append-only: one dated note per decision (`YYYY-MM-DD-short-slug.md`) stating what was chosen, why, and what was rejected. Never edit a past decision; add a new note that links to the one it supersedes.
+- Do not record status there, and do not restate what the code or this file already says.
