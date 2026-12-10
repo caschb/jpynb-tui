@@ -41,3 +41,21 @@ src/
     ├── viewport.rs    # Variable-height cell layout calculation, scroll_y math, partial cell clipping
     ├── cell_view.rs   # Static cell renderer vs. active edtui widget swap
     └── status_bar.rs  # Mode indicator, kernel status (Idle/Busy), execution count, command prompt
+```
+
+---
+
+## Worktrees
+This repository is developed with `git worktree`. The checkouts are siblings inside a plain (non-git) parent directory:
+
+```text
+jpynb-tui-repo/
+  main/            # primary checkout, always on the main branch
+  <branch-name>/   # one worktree per branch, slashes replaced by dashes
+```
+
+- Work only inside the worktree you were started in. Do not read from, edit, or run commands in `main/` or any sibling worktree unless the task explicitly spans them.
+- Never switch branches in place (`git checkout`/`git switch` to another branch). A different branch means a different worktree.
+- Do not create or remove worktrees unless asked. When asked, create them as siblings of `main/` (`git worktree add ../<branch-name> -b <branch-name>`), not inside the repository.
+- Do not put instruction files in the parent directory. It is not versioned; this file is the single source of truth and is present in every worktree.
+- Each worktree has its own `target/`, so the first build in a new worktree is a full rebuild.
