@@ -1,0 +1,11 @@
+#!/bin/sh
+# Enable once per clone with: git config core.hooksPath .githooks
+set -eu
+
+if ! git diff --cached --name-only --diff-filter=ACMR |
+    grep -qE '(\.rs|^Cargo\.(toml|lock)|^(rustfmt|clippy)\.toml)$'; then
+    exit 0
+fi
+
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
